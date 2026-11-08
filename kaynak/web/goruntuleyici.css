@@ -88,6 +88,29 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .ok.onceki { left: 14px; }
 .ok.sonraki { right: 14px; }
 
+/* ---------- Büyüteç ---------- */
+
+/* Yakınlaştırılmış sayfa(lar): okların altında, kitabın üstünde; kaydırılabilir */
+.yakin {
+  position: absolute; inset: 0; z-index: 4; overflow: auto;
+  background: var(--zemin); cursor: grab; overscroll-behavior: contain;
+}
+.yakin[hidden] { display: none; }
+.yakin.suruklen { cursor: grabbing; }
+.yakin-ic {
+  display: flex; align-items: center; justify-content: center;
+  width: max-content; min-width: 100%; min-height: 100%;
+}
+.yakin-ic img { display: block; height: auto; background: #FBF8F4; user-select: none; -webkit-user-drag: none; }
+
+.zoom { display: flex; align-items: center; gap: 2px; background: var(--panel); border: 1px solid var(--cizgi); border-radius: 19px; padding: 3px; }
+.zoom button { height: 30px; min-width: 30px; border-radius: 15px; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--yazi); }
+.zoom button:hover:not(:disabled) { background: #3A332F; }
+.zoom button:disabled { opacity: .35; cursor: default; }
+.zoom svg { width: 16px; height: 16px; }
+.zoom-deger { padding: 0 10px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.zoom-deger span { min-width: 34px; text-align: left; }
+
 /* ---------- Alt çubuk ---------- */
 
 .alt {

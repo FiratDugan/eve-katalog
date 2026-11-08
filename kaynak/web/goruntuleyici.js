@@ -10,21 +10,24 @@
       ara: 'Ürün kodu ara (örn. EVE-302)',
       pdf: 'PDF İndir',
       bulunamadi: 'Bu kodla ürün bulunamadı',
-      onceki: 'Önceki sayfa', sonraki: 'Sonraki sayfa', sayfa: 'Sayfa'
+      onceki: 'Önceki sayfa', sonraki: 'Sonraki sayfa', sayfa: 'Sayfa',
+      yakinlas: 'Yakınlaştır', uzaklas: 'Uzaklaştır'
     },
     en: {
       baslik: 'Product Catalogue',
       ara: 'Search product code (e.g. EVE-302)',
       pdf: 'Download PDF',
       bulunamadi: 'No product found with this code',
-      onceki: 'Previous page', sonraki: 'Next page', sayfa: 'Page'
+      onceki: 'Previous page', sonraki: 'Next page', sayfa: 'Page',
+      yakinlas: 'Zoom in', uzaklas: 'Zoom out'
     },
     de: {
       baslik: 'Produktkatalog',
       ara: 'Produktcode suchen (z. B. EVE-302)',
       pdf: 'PDF herunterladen',
       bulunamadi: 'Kein Produkt mit diesem Code gefunden',
-      onceki: 'Vorherige Seite', sonraki: 'Nächste Seite', sayfa: 'Seite'
+      onceki: 'Vorherige Seite', sonraki: 'Nächste Seite', sayfa: 'Seite',
+      yakinlas: 'Vergrößern', uzaklas: 'Verkleinern'
     }
   };
 
@@ -170,6 +173,63 @@
     else { pf.turnToPage(i); guncelle(i); }
   }
 
+  // ---------- Büyüteç ----------
+  // Yakınlaştırınca açık sayfa(lar) büyütülmüş olarak kaydırılabilir bir katmanda gösterilir;
+  // kitap (sayfa çevirme) bu sırada altta bekler. Telefonda tarayıcının iki parmak yakınlaştırması da çalışır.
+  const SEVIYELER = [1, 1.5, 2, 2.5, 3];
+  const yakin = $('.yakin');
+  const yakinIc = $('.yakin-ic');
+  let seviye = 1;
+
+  function sigan() {
+    // Sahnede bir sayfanın sığdığı genişlik (kitaptaki boyutla aynı)
+    const r = alan.getBoundingClientRect();
+    return mod === 'cift' ? Math.min(r.width / 2, r.height * 794 / 1123) : Math.min(r.width, r.height * 794 / 1123);
+  }
+
+  function yakinlastir(yeni, odak) {
+    yeni = Math.max(1, Math.min(SEVIYELER[SEVIYELER.length - 1], yeni));
+    if (yeni === 1) return yakinKapat();
+    const ilk = yakin.hidden;
+    // Odak noktası (varsayılan: ekranın ortası) yakınlaştırmadan sonra aynı yerde kalsın
+    const r = $('.sahne').getBoundingClientRect();  // katman kapalıyken de ölçülebilsin
+    const ox = odak ? odak.x - r.left : r.width / 2, oy = odak ? odak.y - r.top : r.height / 2;
+    const oranX = ilk ? (odak ? ox / r.width : 0.5) : (yakin.scrollLeft + ox) / yakinIc.scrollWidth;
+    const oranY = ilk ? (odak ? oy / r.height : 0.5) : (yakin.scrollTop + oy) / yakinIc.scrollHeight;
+    if (ilk) {
+      yakinIc.innerHTML = '';
+      gorunenler(simdiki).forEach((i) => {
+        const img = document.createElement('img');
+        img.alt = `${METIN[dil].sayfa} ${i + 1}`;
+        img.src = `sayfalar/${dil}/${iki(i + 1)}.${K.uzanti || 'jpg'}?v=${K.surum}`;
+        yakinIc.appendChild(img);
+      });
+      yakin.hidden = false;
+    }
+    seviye = yeni;
+    const g = Math.round(sigan() * seviye);
+    yakinIc.querySelectorAll('img').forEach((img) => { img.style.width = `${g}px`; });
+    yakin.scrollLeft = oranX * yakinIc.scrollWidth - ox;
+    yakin.scrollTop = oranY * yakinIc.scrollHeight - oy;
+    zoomGoster();
+  }
+
+  function yakinKapat() {
+    seviye = 1;
+    yakin.hidden = true;
+    yakinIc.innerHTML = '';
+    zoomGoster();
+  }
+
+  function zoomGoster() {
+    $('.zoom-deger span').textContent = `${Math.round(seviye * 100)}%`;
+    $('.uzaklas').disabled = seviye === 1;
+    $('.yakinlas').disabled = seviye === SEVIYELER[SEVIYELER.length - 1];
+  }
+
+  const sonraki = () => SEVIYELER.find((s) => s > seviye) || seviye;
+  const onceki = () => [...SEVIYELER].reverse().find((s) => s < seviye) || 1;
+
   function bul(q) {
     const t = q.trim().toLocaleUpperCase('tr').replace(/\s+/g, '');
     if (!t) return null;
@@ -209,6 +269,9 @@
     pdf.setAttribute('aria-label', m.pdf);
     document.querySelectorAll('.dil button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dil === dil)));
     $('#kodlar').innerHTML = K.urunler.map((u) => `<option value="${u.kod}">${u.ad[dil]}</option>`).join('');
+    $('.yakinlas').setAttribute('aria-label', m.yakinlas);
+    $('.zoom-deger').setAttribute('aria-label', m.yakinlas);
+    $('.uzaklas').setAttribute('aria-label', m.uzaklas);
   }
 
   function baslangicSayfasi() {
@@ -233,15 +296,46 @@
     if (b.dataset.dil === dil) return;
     dil = b.dataset.dil;
     try { localStorage.setItem('eve-katalog-dil', dil); } catch (e) { /* yok say */ }
+    yakinKapat();
     dilUygula();
     kur(simdiki);
   }));
 
-  oncekiBtn.addEventListener('click', () => pf && pf.flipPrev());
-  sonrakiBtn.addEventListener('click', () => pf && pf.flipNext());
+  oncekiBtn.addEventListener('click', () => { yakinKapat(); if (pf) pf.flipPrev(); });
+  sonrakiBtn.addEventListener('click', () => { yakinKapat(); if (pf) pf.flipNext(); });
+
+  $('.yakinlas').addEventListener('click', () => yakinlastir(sonraki()));
+  $('.uzaklas').addEventListener('click', () => yakinlastir(onceki()));
+  $('.zoom-deger').addEventListener('click', () => (seviye === 1 ? yakinlastir(2) : yakinKapat()));
+  // Sayfaya çift tıklayınca tıklanan yere yakınlaş; yakınken çift tıklayınca çık
+  alan.addEventListener('dblclick', (e) => yakinlastir(2, { x: e.clientX, y: e.clientY }));
+  yakin.addEventListener('dblclick', yakinKapat);
+  // Fareyle sürükleyerek gezinme (dokunmatikte tarayıcının kendi kaydırması kullanılır)
+  let surukle = null;
+  yakin.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    surukle = { x: e.clientX, y: e.clientY, l: yakin.scrollLeft, t: yakin.scrollTop };
+    yakin.classList.add('suruklen');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!surukle) return;
+    yakin.scrollLeft = surukle.l - (e.clientX - surukle.x);
+    yakin.scrollTop = surukle.t - (e.clientY - surukle.y);
+  });
+  window.addEventListener('pointerup', () => { surukle = null; yakin.classList.remove('suruklen'); });
+  // Ctrl/⌘ + tekerlek ya da dokunmatik yüzeyde iki parmak: yakınlaştır / uzaklaştır
+  yakin.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    yakinlastir(seviye * (e.deltaY < 0 ? 1.1 : 1 / 1.1), { x: e.clientX, y: e.clientY });
+  }, { passive: false });
 
   document.addEventListener('keydown', (e) => {
     if (e.target === girdi || !pf) return;
+    if (e.key === 'Escape' && seviye > 1) return yakinKapat();
+    if (e.key === '+' || e.key === '=') return yakinlastir(sonraki());
+    if (e.key === '-') return yakinlastir(onceki());
+    if (seviye > 1) return;  // yakınken oklar sayfayı kaydırır, çevirmez
     if (e.key === 'ArrowLeft') pf.flipPrev();
     if (e.key === 'ArrowRight') pf.flipNext();
   });
@@ -249,9 +343,12 @@
   let zamanlayici;
   window.addEventListener('resize', () => {
     clearTimeout(zamanlayici);
-    zamanlayici = setTimeout(() => { if (modSec() !== mod) kur(simdiki); }, 150);
+    zamanlayici = setTimeout(() => {
+      if (modSec() !== mod) { yakinKapat(); kur(simdiki); } else if (seviye > 1) yakinlastir(seviye);
+    }, 150);
   });
 
   dilUygula();
+  zoomGoster();
   kur(baslangicSayfasi());
 })();

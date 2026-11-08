@@ -37,7 +37,7 @@ DILLER = ["tr", "en", "de"]
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 SAYFA_GENISLIK = 1240  # web sürümündeki sayfa görsellerinin genişliği (px)
 SAYFA_UZANTI = "webp" if Image else "jpg"
-FIYAT_SATIR_SAYFA = 16  # bir fiyat listesi sayfasına sığan fiyat satırı; fazlası devam sayfasına geçer
+FIYAT_SATIR_SAYFA = 14  # bir fiyat listesi sayfasına sığan fiyat satırı; fazlası devam sayfasına geçer
 
 IKONLAR = {
     "visco": '<path d="M3 8c3-2 6 2 9 0s6-2 9 0M3 13c3-2 6 2 9 0s6-2 9 0M3 18c3-2 6 2 9 0s6-2 9 0"/>',
@@ -373,6 +373,7 @@ def s_fiyat(dil, m, no, kat, urunler, devam, plan):
                 f'<tr class="{"ilk" if k == 0 else ""}">{bas}<td class="adet">{e(str(fy.get("adet") or "—"))}</td>'
                 f'<td class="tutar">{para(tl, dil)}</td><td class="tutar">{para(usd, dil)}</td><td class="tutar">{para(eur, dil)}</td></tr>'
             )
+    # Tablo sayfayı doldursun: satırlar az olsa da sayfanın büyük kısmına yayılır (satır başı en fazla 58 px)
     notlar = "".join(f"<li>{e(n)}</li>" for n in m["fiyat_notlar"])
     baslik = e(kat["ad"][dil]) + (f' <span>({e(m["fiyat_devam"])})</span>' if devam else "")
     return f'''
@@ -383,7 +384,7 @@ def s_fiyat(dil, m, no, kat, urunler, devam, plan):
     <h2>{baslik}</h2>
     {f'<p class="gecerlilik">{e(m["fiyat_gecerlilik"].format(tarih=f["gecerlilik"]))}</p>' if f["gecerlilik"] else ""}
     <p class="aciklama">{e(m["fiyat_aciklama"])}</p>
-    <table>
+    <table style="height:{min(len(govde) * 56, 600) + 34}px">
       <thead><tr><th>{e(m["kod"])}</th><th>{e(m["urun"])}</th><th class="adet">{e(m["adet"])}</th>
       <th class="tutar">TL <i>₺</i></th><th class="tutar">USD <i>$</i></th><th class="tutar">EUR <i>€</i></th></tr></thead>
       <tbody>{"".join(govde)}</tbody>

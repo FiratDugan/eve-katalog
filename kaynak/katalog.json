@@ -1257,6 +1257,42 @@
       "ikonlar": []
     },
     {
+      "kod": "EVE-513",
+      "kategori": "hamilelik",
+      "kaynak_klasor": "Ay Yastığı Mavi",
+      "ad": {
+        "tr": "Ay Yastık (Mavi)",
+        "en": "Moon Pillow (Blue)",
+        "de": "Mondkissen (Blau)"
+      },
+      "aciklama": {
+        "tr": "Fermuarlı welsoft kumaş.",
+        "en": "Zippered welsoft fabric.",
+        "de": "Welsoft-Stoff mit Reißverschluss."
+      },
+      "ozellik": {
+        "olcu": "40 × 135 cm",
+        "agirlik": "",
+        "dolgu": {
+          "tr": "Elyaf silikon",
+          "en": "Silicone fibre",
+          "de": "Silikonfaser"
+        },
+        "kumas": {
+          "tr": "Welsoft kumaş",
+          "en": "Welsoft fabric",
+          "de": "Welsoft-Stoff"
+        },
+        "sertlik": 1,
+        "paket": {
+          "tr": "Vakumlu",
+          "en": "Vacuum-packed",
+          "de": "Vakuumverpackt"
+        }
+      },
+      "ikonlar": []
+    },
+    {
       "kod": "EVE-503",
       "kategori": "hamilelik",
       "excel_no": 26,
@@ -1265,6 +1301,46 @@
         "tr": "S Yastık",
         "en": "S Pillow",
         "de": "S-Kissen"
+      },
+      "aciklama": {
+        "tr": "",
+        "en": "",
+        "de": ""
+      },
+      "ozellik": {
+        "olcu": "",
+        "agirlik": ""
+      },
+      "ikonlar": []
+    },
+    {
+      "kod": "EVE-511",
+      "kategori": "hamilelik",
+      "kaynak_klasor": "S yastık gri",
+      "ad": {
+        "tr": "S Yastık (Gri)",
+        "en": "S Pillow (Grey)",
+        "de": "S-Kissen (Grau)"
+      },
+      "aciklama": {
+        "tr": "",
+        "en": "",
+        "de": ""
+      },
+      "ozellik": {
+        "olcu": "",
+        "agirlik": ""
+      },
+      "ikonlar": []
+    },
+    {
+      "kod": "EVE-512",
+      "kategori": "hamilelik",
+      "kaynak_klasor": "S Yastık Mavi",
+      "ad": {
+        "tr": "S Yastık (Mavi)",
+        "en": "S Pillow (Blue)",
+        "de": "S-Kissen (Blau)"
       },
       "aciklama": {
         "tr": "",
