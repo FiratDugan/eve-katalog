@@ -1,5 +1,5 @@
 {
-  "gecerlilik": "05.11.2026",
+  "gecerlilik": "11.12.2026",
   "satirlar": [
     {
       "kod": "EVE-11",
@@ -109,42 +109,42 @@
     {
       "kod": "VİSCOBALİNA",
       "adet": "1",
-      "tl": 450,
+      "tl": 1190,
       "usd": 9,
       "eur": 8.03
     },
     {
       "kod": "EVE-302",
       "adet": "1",
-      "tl": 450,
+      "tl": 1190,
       "usd": 9,
       "eur": 8.03
     },
     {
       "kod": "EVE-303",
       "adet": "1",
-      "tl": 450,
+      "tl": 1190,
       "usd": 9,
       "eur": 8.03
     },
     {
       "kod": "EVE-304",
       "adet": "1",
-      "tl": 450,
+      "tl": 1190,
       "usd": 9,
       "eur": 8.03
     },
     {
       "kod": "EVE-305",
       "adet": "1",
-      "tl": 450,
+      "tl": 1190,
       "usd": 9,
       "eur": 8.03
     },
     {
       "kod": "Evetekstilyorgan1",
       "adet": "1",
-      "tl": 500,
+      "tl": 600,
       "usd": 10,
       "eur": 8.94
     },
@@ -193,7 +193,7 @@
     {
       "kod": "EVE-1001",
       "adet": "1",
-      "tl": 200,
+      "tl": 500,
       "usd": 4,
       "eur": 3.57
     },
@@ -210,6 +210,13 @@
       "tl": 175,
       "usd": 3.5,
       "eur": 3.13
+    },
+    {
+      "kod": "Klimax02",
+      "adet": "1",
+      "tl": 1000,
+      "usd": null,
+      "eur": null
     }
   ]
 }
